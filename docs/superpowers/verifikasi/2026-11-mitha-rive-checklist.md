@@ -26,7 +26,21 @@ Flag: config `MASCOT_RIVE_ENABLED` (default `0`). Nyalakan di DB dev: `UPDATE "C
 - [ ] **Perayaan** akhir sesi: Mitha senang (belum terjangkau otomatis karena butuh menyelesaikan satu sesi penuh).
 - [ ] Lembar umpan balik saat **jawaban benar** → senang.
 - [ ] **`/talk` dengan key ElevenLabs asli**: mulut ikut suara agent, kepala miring saat kamu bicara, lencana mic mati saat mikrofon dimatikan.
+- [ ] **Target harian tercapai** → buka Beranda: Mitha senang sekali begitu tampil (dengan file Cadet; file ber-watermark menutupi momen ini dengan splash ±2,5 dtk).
+- [ ] **`/talk` lulus** → Mitha senang sekali begitu tampil di layar hasil.
+- [ ] **Pupil ikut jari** di ponsel (hanya di atas Mitha, bukan seluruh kartu hero — Minor tertunda).
+- [ ] **Perangkat 30 fps / hemat daya**: mulut tertutup cepat setelah audio contoh selesai (Minor tertunda: penutupan per-frame ±467 ms ke < 0,02 di 30 fps).
+- [ ] **Image Docker pertama**: `/rive/rive.wasm` tersaji dengan `content-type: application/wasm` dan terkompresi (`content-encoding: gzip`) — 2,1 MB mentah, Caddy tidak mengompresi.
 - [ ] **Persona agent ElevenLabs** (dashboard, tugas pemilik): agent memperkenalkan diri sebagai Mitha; suara dipilih yang cocok.
+
+## Minor tertunda (review akhir, belum diperbaiki)
+
+- Kilas pose/entrance ganda pada render pertama (`motionOk` awal false) + `welcome.webp` belum di-preload.
+- Penutupan mulut `playbackMouth` per-frame (lebih lambat di 30 fps).
+- Flag "suara browser berbicara" rapuh pada ketuk ganda / `onend` yang tak terpanggil.
+- Kotak canvas Beranda 216×209 vs gambar 216×216 (margin negatif `.learn-mascot`) → Mitha ±3% lebih kecil saat berganti; perayaan selisih 2 px.
+- Pupil hanya mengikuti pointer di atas Mitha, spec menyebut seluruh kartu hero.
+- Rapikan: prop `paused` tak terpakai, driver mulut dibuat ulang per render, kegagalan muat tidak diingat antar-instans, `.dockerignore` belum mengecualikan `assets/mascot/rive/.venv`.
 
 ## Gerbang rilis ke produksi (urut)
 
