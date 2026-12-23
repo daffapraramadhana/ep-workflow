@@ -21,6 +21,7 @@ Admin bisa mengelompokkan karyawan per company dan menyaring tabel Karyawan.
 ## API (semua ADMIN)
 - `GET/POST /admin/companies`, `PATCH/DELETE /admin/companies/:id` → `{id, name, userCount}`
 - `PATCH /admin/users/:id` `{companyId: string | null}`; `POST /admin/users` menerima `companyId`
+- `PATCH /admin/users/company` `{userIds, companyId}` → `{updated}`: assign massal dari tabel Karyawan (hanya role USER; id tak dikenal dilewati)
 - `GET /admin/monitoring/employees?company=<id|none>`, bisa digabung `course`; respons memuat `company: {id,name} | null`
 
 ## Rencana
